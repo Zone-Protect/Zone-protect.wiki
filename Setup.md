@@ -29,6 +29,21 @@ This is optional, but highly recommended as it links directly into your IDE (nor
 
 - [Git](https://git-scm.com/downloads)
 
+## Contributing
+
+1. Create a issue (if not already there) on the [issues page](https://github.com/mosemister/Zone-protect/issues)
+2. Fill out your feature request / bug report
+
+if you wish to develop, then following the rest of the steps
+
+3. Fork the project (top left ``Fork``)
+4. Make your modifications to your fork
+5. PR your forked branch to this project's master branch
+6. Await for your changes to be reviewed
+7. Fix changes from review
+8. Repeat from point 6
+9. Await merge into master
+
 ## Getting Started
 
 Assuming you have the required programs above, then we can get started. Find the tutorial for your IDE, if your IDE isn't listed then use ``Command-Line``
@@ -41,7 +56,7 @@ Intellij Idea is the IDE we recommend as its the one used to develop zone-protec
 2. Click ``Get from VCS``
 3. Ensure ``version control:`` is set to Git
 4. Ensure ``Directory:`` is a folder you want the zone-protect project to be
-5. Enter ``https://github.com/mosemister/Zone-protect.git`` into the ``URL:`` input
+5. Enter ``https://github.com/mosemister/Zone-protect.git`` into the ``URL:`` input (If you have forked the project, use its clone URL)
 6. Click next
 7. Wait for the Maven project to setup (shown in the bottom right corner)
 
@@ -93,7 +108,7 @@ There is a additional download required for command-line usage
 
 1. Open your command line enviroment (Windows = CMD, MacOS/Linux = Terminal)
 2. Go to a folder where you want the project (typically this is the ``cd`` command)
-3. run the command ``git clone https://github.com/mosemister/Zone-protect.git``
+3. run the command ``git clone https://github.com/mosemister/Zone-protect.git`` (if you have forked this project, use its clone URL)
 4. Ensure that a new folder is created with the project files (this can be done outside the command line)
 5. Open your command line to the newly created folder of ``zone-protect``
 6. Run the following command ``mvn clean package`` 

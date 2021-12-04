@@ -60,6 +60,13 @@ Suggestions will tell Intellij to highlight mistakes you maybe making or just te
 
 Formatting should be picked up in the PR part of the process so it is highly recommended that you use this as well as the ``format on save`` shown in the [Marco tutorial](https://www.jetbrains.com/help/idea/using-macros-in-the-editor.html)
 
+1. Click ``File``
+2. Click ``Settings``
+3. Click ``Editor``
+4. Click ``Code Style``
+5. Ensure the ``Scheme:`` is on ``Project``
+6. Click ``Apply``
+
 #### Building the .jar file
  
 1. At the top of Intellij, you should see a green play button

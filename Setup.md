@@ -1,0 +1,79 @@
+## Requirements
+
+The Zone-Protect plugin requires a few things to start development, these tools are typical for development of any plugin, so if your used to Java development then you probably already have these. 
+
+All of the suggested downloads are compatible with Windows, MacOS and Linux
+
+### Java Development Kit (JDK)
+
+As the time of writing, Zone-Protect requires at least JDK 16, however please check the ``<java.version>`` tag in the [pom.xml](https://github.com/mosemister/Zone-protect/blob/master/pom.xml) for the current minimum version. Any JDK will work, here is a link of the common ones, you just need one of these. 
+
+[Oracle](https://www.oracle.com/java/technologies/javase/jdk16-archive-downloads.html)
+[AdoptOpenJDK](https://adoptopenjdk.net/) -> Hotspot or OpenJ9 are fine to use
+
+### Intergrated Development Enviroment (IDE)
+
+A Intergrated Development Enviroment is a tool used to help program, giving suggestions and allow you to build the .jar file in a single click. Its not required but its so useful that your only making it harder for yourself if you don't use one. 
+
+While there are many to choose from, Zone-Protect is made using ``Intellij Idea`` and we provide a few tools in Zone-Protect which hook into Intellij Idea to make it even more useful, such as already pre-defined tools to build the plugin without the need for a command line or finding the right button to click as well as the ability to get more suggestions specific to ``zone-protect``.
+
+Here are the IDE's I would recommend, however I would highly recommend ``Intellij Idea`` over all of them.
+
+[Intellij Idea](https://www.jetbrains.com/idea/) -> The community edition is fine to use, if you have the pro edition then good for you
+[Eclipse](https://www.eclipse.org/downloads/) -> Make sure you download the JRE/JDK edition
+[VSCode](https://code.visualstudio.com/docs/languages/java) -> Make sure you download the Java pack
+
+### Git
+
+This is optional, but highly recommended as it links directly into your IDE (normally) and it allows you to interact with Github and/or your preffered Git enviroment. 
+
+[Git](https://git-scm.com/downloads)
+
+## Getting Started
+
+Assuming you have the required programs above, then we can get started. Find the tutorial for your IDE, if your IDE isn't listed then use ``Command-Line``
+
+### Intellij idea
+
+Intellij Idea is the IDE we recommend as its the one used to develop zone-protect and gives more options for you if you require. 
+
+1. Optional - Close the project currently open (if there is one)
+2. Click ``Get from VCS``
+3. Ensure ``version control:`` is set to Git
+4. Ensure ``Directory:`` is a folder you want the zone-protect project to be
+5. Enter ``https://github.com/mosemister/Zone-protect.git`` into the ``URL:`` input
+6. Click next
+7. Wait for the Maven project to setup (shown in the bottom right corner)
+
+#### Setting up more suggestions
+
+TODO
+
+#### Building the .jar file
+ 
+1. At the top of Intellij, you should see a green play button
+2. Next to the green play button, there is a dropdown menu
+3. Ensure ``Build Plugin`` is select
+4. Select the green play button
+5. Plugin file will be in ``./build/libs/`` (you can right click -> open in -> \< your operating systems file exploror \>)
+
+### Eclipse 
+
+TODO
+
+### VSCode
+
+TODO
+
+### Command-Line
+
+The command line method works for any IDE, however this tutorial is so generic that you will only get the basics, this also assumes that your confortable with the command line to your operating system, while there isn't a lot of operating system specific actions, there are some
+
+1. Open your command line enviroment (Windows = CMD, MacOS/Linux = Terminal)
+2. Go to a folder where you want the project (typically this is the ``cd`` command)
+3. run the command ``git clone https://github.com/mosemister/Zone-protect.git``
+4. Ensure that a new folder is created with the project files (this can be done outside the command line)
+5. Open your command line to the newly created folder of ``zone-protect``
+6. Run the following command ``./gradlew build`` 
+7. Go to the folder ``/zone-protect/build/libs/`` and check that the .jar was created (this can be done outside the command line)
+

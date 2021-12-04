@@ -67,13 +67,17 @@ TODO
 
 ### Command-Line
 
-The command line method works for any IDE, however this tutorial is so generic that you will only get the basics, this also assumes that your confortable with the command line to your operating system, while there isn't a lot of operating system specific actions, there are some
+The command line method works for any IDE, however this tutorial is so generic that you will only get the basics, this also assumes that your confortable with the command line to your operating system, while there isn't a lot of operating system specific actions, there are some.
+
+There is a additional download required for command-line usage
+
+[Maven](https://maven.apache.org/download.cgi)
 
 1. Open your command line enviroment (Windows = CMD, MacOS/Linux = Terminal)
 2. Go to a folder where you want the project (typically this is the ``cd`` command)
 3. run the command ``git clone https://github.com/mosemister/Zone-protect.git``
 4. Ensure that a new folder is created with the project files (this can be done outside the command line)
 5. Open your command line to the newly created folder of ``zone-protect``
-6. Run the following command ``./gradlew build`` 
+6. Run the following command ``mvn clean package`` 
 7. Go to the folder ``/zone-protect/build/libs/`` and check that the .jar was created (this can be done outside the command line)
 

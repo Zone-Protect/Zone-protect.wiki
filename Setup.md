@@ -47,7 +47,18 @@ Intellij Idea is the IDE we recommend as its the one used to develop zone-protec
 
 #### Setting up more suggestions
 
-TODO
+Suggestions will tell Intellij to highlight mistakes you maybe making or just tells you on bad practise you maybe doing. While it doesn't cover everything, it does cover enough to make you think "is this right?". If you choose not to use it thats fine as most suggestions won't be picked up by the PR review, but some will, so its better to have it then not. 
+
+1. Click ``File``
+2. Click ``Settings``
+3. Click ``Editor``
+4. Click ``Inspections``
+5. Ensure the dropdown menu at the top has ``Zone-protect`` selected
+6. Click ``Apply``
+
+#### Setting up formatting
+
+Formatting should be picked up in the PR part of the process so it is highly recommended that you use this as well as the ``format on save`` shown in the [Marco tutorial](https://www.jetbrains.com/help/idea/using-macros-in-the-editor.html)
 
 #### Building the .jar file
  

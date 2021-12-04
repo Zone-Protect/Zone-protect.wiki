@@ -8,8 +8,8 @@ All of the suggested downloads are compatible with Windows, MacOS and Linux
 
 As the time of writing, Zone-Protect requires at least JDK 16, however please check the ``<java.version>`` tag in the [pom.xml](https://github.com/mosemister/Zone-protect/blob/master/pom.xml) for the current minimum version. Any JDK will work, here is a link of the common ones, you just need one of these. 
 
-[Oracle](https://www.oracle.com/java/technologies/javase/jdk16-archive-downloads.html)
-[AdoptOpenJDK](https://adoptopenjdk.net/) -> Hotspot or OpenJ9 are fine to use
+- [Oracle](https://www.oracle.com/java/technologies/javase/jdk16-archive-downloads.html)
+- [AdoptOpenJDK](https://adoptopenjdk.net/) -> Hotspot or OpenJ9 are fine to use
 
 ### Intergrated Development Enviroment (IDE)
 
@@ -19,15 +19,15 @@ While there are many to choose from, Zone-Protect is made using ``Intellij Idea`
 
 Here are the IDE's I would recommend, however I would highly recommend ``Intellij Idea`` over all of them.
 
-[Intellij Idea](https://www.jetbrains.com/idea/) -> The community edition is fine to use, if you have the pro edition then good for you
-[Eclipse](https://www.eclipse.org/downloads/) -> Make sure you download the JRE/JDK edition
-[VSCode](https://code.visualstudio.com/docs/languages/java) -> Make sure you download the Java pack
+- [Intellij Idea](https://www.jetbrains.com/idea/) -> The community edition is fine to use, if you have the pro edition then good for you
+- [Eclipse](https://www.eclipse.org/downloads/) -> Make sure you download the JRE/JDK edition
+- [VSCode](https://code.visualstudio.com/docs/languages/java) -> Make sure you download the Java pack
 
 ### Git
 
 This is optional, but highly recommended as it links directly into your IDE (normally) and it allows you to interact with Github and/or your preffered Git enviroment. 
 
-[Git](https://git-scm.com/downloads)
+- [Git](https://git-scm.com/downloads)
 
 ## Getting Started
 

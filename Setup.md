@@ -36,6 +36,8 @@ This is optional, but highly recommended as it links directly into your IDE (nor
 
 if you wish to develop, then following the rest of the steps
 
+Please don't focus on a issue that does not have a project assigned to it as these may not be in scope. If your issue has just been set, please wait for a project to be assigned to it. It maybe rejected or asked for futher comments.
+
 3. Fork the project (top left ``Fork``)
 4. Make your modifications to your fork
 5. PR your forked branch to this project's master branch

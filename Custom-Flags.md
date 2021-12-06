@@ -278,7 +278,7 @@ public class GreetingsListener {
         }
 
         Zone zone = opNextZone.get();
-        Optional<PreventMonsterFlag> opFlag = zone.getFlag(PluginFlagTypes.GREETINGS);
+        Optional<YourFlag> opFlag = zone.getFlag(PluginFlagTypes.GREETINGS);
         if(opFlag.isEmpty()){
             //not got the greetings flag, no message required
             return;

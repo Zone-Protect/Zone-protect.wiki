@@ -1,5 +1,39 @@
 # Built in Flags
 
+Flags are datapoints within the zones plugin designed to modify your zone in one way or another. Some you may find useful, some not. All flags can be used as default with the customisations you wish.
+
+If there is a flag you wish or a flag you wish to be modified, then please post on our issues page. You maybe surprised at how much we add with open arms.  
+
+## Player
+
+### Greetings
+
+When a player enters a new zone, the greetings flag will kick in sending the player a specified message.
+
+### Player prevention
+
+When a player walks into the zone, they will automatically return to the previous position (this includes teleporting in). 
+
+## Door interaction
+
+When activate, a player without the correctly privileges will not be able to interact with doors. This means they are unable to open or close them. 
+
+## Block Break Prevention
+
+This flag prevents players who dont have the correct privilege from breaking blocks.
+
+## Monster
+
+### Monster Prevention
+
+The monster prevention flag is designed to prevent monsters from entering your zone. 
+
+This flag can only be enabled or disabled so far. 
+
+
+
+
+
 # Developing with flags
 
 Flags are one of the bread and butters of any zone based protection plugin, so it makes sense to learn how to manipulate them to your needs. 

@@ -113,6 +113,8 @@ The flagtype class is the class used to state the type of flag, this is for the 
 
 The first thing to do is implement ``FlagType``, FlagType takes a generic of a flag, this should be the Flag the type is related to. 
 
+You will want to store all flag types in a constant. Within ``Zone-Protect`` these are stored in ``FlagTypes`` however plugins hooking into zones may want to store these in there own ``FlagTypes`` class.
+
 ```java
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -239,6 +241,54 @@ If your flag can only be applied to specific zones, then apply the checks here. 
 
 This is to create the default flag, if the default flag is to not have the flag on a zone, then leave it as ``Optional.empty()``
 
+### FlagListener
+
+The flag listener is a simple Sponge event listener design to give your flag functionaility. 
+
+So here is a example of how the greetings flag would work, this example shows the way flags are designed to be interacted with. 
+
+```java
+
+public class GreetingsListener {
+    @Listener
+    public void onPlayerMove(MoveEntityEvent event, @Getter("entity") Player player){
+        if (event.originalPosition().toInt().equals(event.destinationPosition().toInt())) {
+            //ignores this event if the player didn't move, but instead rotated
+            return;
+        }
+
+        Optional<Zone> opPreviousZone = ZonePlugin
+                .getZonesPlugin()
+                .getZoneManager()
+                .getPriorityZone(event.entity().world(), event.originalPosition());
+
+        if(opPreviousZone.isPresent()){
+            //player is already in a zone. No need to greet them unless they are coming from one zone to another, that is out of scope of this tutorial
+            return;
+        }
+
+        Optional<Zone> opNextZone = ZonePlugin
+                .getZonesPlugin()
+                .getZoneManager()
+                .getPriorityZone(event.entity().world(), event.destinationPosition());
+
+        if(opNextZone.isEmpty()){
+            //player is not moving into a zone, ignore this flag
+            return;
+        }
+
+        Zone zone = opNextZone.get();
+        Optional<PreventMonsterFlag> opFlag = zone.getFlag(PluginFlagTypes.GREETINGS);
+        if(opFlag.isEmpty()){
+            //not got the greetings flag, no message required
+            return;
+        }
+
+        // gets the flag -> then gets the message -> then if the message is present -> send that message to the player
+        opFlag.get().getMessage().ifPresent(message -> player.sendMessage(message));
+    }
+}
+```
 
 
 

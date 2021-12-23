@@ -153,11 +153,6 @@ public class GreetingsFlagType implements FlagType<GreetingsFlag> {
     }
 
     @Override
-    public boolean canApply(Zone zone) {
-        return false;
-    }
-
-    @Override
     public Optional<GreetingsFlag> createCopyOfDefaultFlag() {
         return Optional.empty();
     }
@@ -222,15 +217,6 @@ This method saves the flag into the zone.
 ```
 
 This method loads the flag into the zone. 
-
-```java
-    @Override
-    public boolean canApply(Zone zone) {
-        return true;
-    }
-```
-
-If your flag can only be applied to specific zones, then apply the checks here. In this case we are allowing all zones to accept the flag
 
 ```java
     @Override

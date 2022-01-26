@@ -1,5 +1,62 @@
 # Using Zone commands
 
+## Create a zone
+
+Creating a zone can be done in two ways. By chunk or by exact. This means if you want the fine controls of being exact then you can but if you just want to quickly put up your borders then you can also. If you are a admin of a server and wish zones to be within chunks then this is also possible too by preventing anyone from having the create by exact command permission. 
+
+The command for both exact and chunk work in the same way. Simply run the ``start`` command, walk the bounds of your new zone, then run the ``end`` command. 
+
+The start command takes the name of the zone, this is used for saving purposes mainly, however you may see the zone name popup in places
+
+``/zone create bounds end``
+
+``/zone create bounds exact <name of zone>``
+
+``/zone create bounds chunk <name of zone>``
+
+### Sub zones
+
+Sub zones work in the same way as regular zones, however the command to start them only works if you are standing within the zone itself. You run the same ``end`` command
+
+``/zone create sub bounds exact <name of zone>``
+
+``/zone create sub bounds exact <name of zone>``
+
+## Plugin info
+
+The plugin info command is a great tools for when you need assistance and the person helping you asks for the version number (We hate it when you say "latest" as there are betas, full releases, alphas, etc and 3/10 the "latest" isnt actually the latest in its category, so we prefer version numbers 
+
+``/zone info``
+
+This command will give you more then the version infomation, but also state other details that proove useful when asking for help such as if the plugin is a offical build or is a different plugin using the same codebase (also known as forks)
+
+## Zone info
+ TODO
+
+## Leave zone
+
+If you wish to leave a zone then its a simple command. Nothing special about it its just makes you leave the zone. 
+
+``/zone leave <zone id>``
+
+
+## Member control
+
+When it comes to your zone, you want to get the groups right and place your members within the correct group. By default there are three groups (Visitor, Home owner and Owner), however this can be changed to suit your needs. The only group that cannot be removed is the Visitor group as this is the group that everyone is by default, all other groups can be changed, removed or added to suit your needs. 
+
+### Adding/changing a members group
+
+If you wish to add a new member or change a current members group (even to visitor) then run the following command
+
+``/zone region member <zoneid> change <player name> <group id>``
+
+### Removing a player from the group
+
+Please read adding/changing a members group
+
+``/zone region member <zoneid> change <player name> zones:visior``
+
+## other
 TODO
 
 

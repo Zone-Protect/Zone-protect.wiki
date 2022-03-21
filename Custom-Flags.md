@@ -17,11 +17,8 @@ The Tagged flag is a flag whereby its only ability is to be either enabled or di
 By its nature, the tagged flag is very simple to implement, so for this example, we will be making the implementation for the Door interaction. First lets create the flag class. 
 
 ```java
-import org.jetbrains.annotations.NotNull;
 import org.zone.region.flag.Flag;
-import org.zone.region.flag.FlagTypes;
-import org.zone.region.group.key.GroupKey;
-import org.zone.region.group.key.GroupKeys;
+
 
 public class DoorInteractionFlag implements Flag.TaggedFlag, Flag.AffectsPlayer {
 
@@ -33,9 +30,6 @@ Here you can see I have implemented both ``TaggedFlag`` and ``AffectsPlayer``. T
 Next we will leave the implementation for now and move onto the flag type. With the flag type we once again need to state that it is a tagged flag, however we don't need to specify anything else. 
 
 ```java
-import org.jetbrains.annotations.NotNull;
-import org.spongepowered.plugin.PluginContainer;
-import org.zone.ZonePlugin;
 import org.zone.region.flag.FlagType;
 
 public class DoorInteractionFlagType implements FlagType.TaggedFlagType<DoorInteractionFlag> {
@@ -155,20 +149,11 @@ Note how I implemented ``Flag.Serializable`` which may hint at why this type of 
 After that im going to create the flag type. 
 
 ```java
-package org.zone.region.flag.entity.player.move.greetings;
-
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.plugin.PluginContainer;
-import org.zone.Serializable;
 import org.zone.ZonePlugin;
 import org.zone.region.flag.FlagType;
-import org.zone.region.flag.entity.player.display.MessageDisplay;
-import org.zone.region.flag.entity.player.display.MessageDisplayType;
-import org.zone.region.flag.entity.player.display.MessageDisplayTypes;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -264,7 +249,6 @@ Optional<DoorInteractionFlag> opFlag = zone.getFlag(FlagTypes.DOOR_INTERACTION);
 
 Note it returns a optional of your flag, if your flag is not part of the zone, it will return ``Optional.empty()``. By default all flags are not included with any zone, however a admin can include some flags to be on a zone by default. If you wish to add a flag by default, it is recommended to listen to the zone created post event and adding your flag there, but keep in mind that this will not include any zones that have been created before your plugin and/or any zones that have had your flag removed. 
 
-### 
 
 
 

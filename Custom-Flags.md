@@ -6,276 +6,265 @@ Sadly custom flags can only be developed by a developer, no config file you can 
 
 ## Developing a custom flag
 
-A custom flag requires three classes, the FlagType, the Flag and the Listener. The Listener can be combined between all your custom flags. So lets start with the Flag itself. 
+When it comes to custom flags, there are two main types (Standard and Tagged). These differ in implementation with Tagged being the easiest to implement, yet the most limiting.
 
-In this example we will create a custom flag that sends a message to a player when that player enters the zone with a flag. 
+All flags (custom and regular) come in two parts, the first being the FlagType which is a fixed object where only one is known at any given time -if your aware of a enum or Sponge Key then you should be familier with the concept-. The other is the flag itself which is then stored onto the Zone. There is also the listener for the flag, which while not part of the flag itself, is part of the requirements for getting the flag to do something
 
-### Flag
+### Tagged Flag
 
-The flag class is the class used for the flag itself found stored in the Zone. 
+The Tagged flag is a flag whereby its only ability is to be either enabled or disabled. It cannot store any more information when it comes to saving and loading the flag. 
 
-The first thing that is required is you need to implement `Flag`. There are helper flags in the Flag class to assit with common issues such as ``Flag.Enabled`` for a flag which can be enabled and disabled as well as ``Flag.GroupKey`` which is a Flag where a specific group can bypass it. We will start of simple with just ``Flag``
+By its nature, the tagged flag is very simple to implement, so for this example, we will be making the implementation for the Door interaction. First lets create the flag class. 
 
 ```java
 import org.jetbrains.annotations.NotNull;
 import org.zone.region.flag.Flag;
-import org.zone.region.flag.FlagType;
+import org.zone.region.flag.FlagTypes;
+import org.zone.region.group.key.GroupKey;
+import org.zone.region.group.key.GroupKeys;
 
-public class GreetingsFlag implements Flag {
-    @Override
-    public @NotNull FlagType<?> getType() {
-        return null;
-    }
+public class DoorInteractionFlag implements Flag.TaggedFlag, Flag.AffectsPlayer {
+
 }
 ```
 
-We will ignore the ``getType`` for the time being as it relates to a class that is yet to be created. We are instead going to add the extra data for the flag to hold. In this case its just going to be the greeting message, for this we will use ``Component`` which is a text with colours. 
+Here you can see I have implemented both ``TaggedFlag`` and ``AffectsPlayer``. The Affects player gives the flag a permission node in which if the player attempting to interact with the flag doesn't have, then the result will not take effect, this is also used when the zone is at war whereby noone has the permission node, allowing enemies to fight a fair battle. 
 
-```java
-
-public class GreetingsFlag implements Flag {
-
-    private @Nullable Component text;
-```
-
-We will also add some constructors to make it easier to work with
-
-```java
-public class GreetingsFlag implements Flag {
-
-    private @Nullable Component text;
-
-    public GreetingsFlag(){
-        this(null);
-    }
-
-    public GreetingsFlag(@Nullable Component text){
-        this.text = text;
-    }
-```
-
-After that, getters and setters
-
-```java
-
-    public Optional<Component> getMessage(){
-        return Optional.ofNullable(this.text)
-    }
-
-    public void setMessage(@Nullable Componenet text){
-        this.text = text;
-    }
-
-```
-
-The end result should be as follows
-
-```java
-import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.zone.region.flag.Flag;
-import org.zone.region.flag.FlagType;
-
-import java.util.Optional;
-
-public class GreetingsFlag implements Flag {
-    
-    private @Nullable Component text;
-    
-    public GreetingsFlag(){
-        this(null);
-    }
-    
-    public GreetingsFlag(@Nullable Component component){
-        this.text = component;
-    }
-    
-    public Optional<Component> getMessage(){
-        return Optional.ofNullable(this.text);
-    }
-    
-    public void setMessage(@Nullable Component component){
-        this.text = component;
-    }
-    
-    @Override
-    public @NotNull FlagType<?> getType() {
-        return null;
-    }
-}
-
-```
-
-### FlagType
-
-The flagtype class is the class used to state the type of flag, this is for the loading and saving the flag. 
-
-The first thing to do is implement ``FlagType``, FlagType takes a generic of a flag, this should be the Flag the type is related to. 
-
-You will want to store all flag types in a constant. Within ``Zone-Protect`` these are stored in ``FlagTypes`` however plugins hooking into zones may want to store these in there own ``FlagTypes`` class.
+Next we will leave the implementation for now and move onto the flag type. With the flag type we once again need to state that it is a tagged flag, however we don't need to specify anything else. 
 
 ```java
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.plugin.PluginContainer;
-import org.zone.region.Zone;
+import org.zone.ZonePlugin;
 import org.zone.region.flag.FlagType;
 
-import java.io.IOException;
-import java.util.Optional;
+public class DoorInteractionFlagType implements FlagType.TaggedFlagType<DoorInteractionFlag> {
 
-public class GreetingsFlagType implements FlagType<GreetingsFlag> {
+}
+```
+
+Note how in the generics of the ``TaggedFlagType`` we need to specify a flag class, this would be the flag class that we previously created. After that lets implement the type
+
+```java
+import org.jetbrains.annotations.NotNull;
+import org.spongepowered.plugin.PluginContainer;
+import org.zone.ZonePlugin;
+import org.zone.region.flag.FlagType;
+
+public class DoorInteractionFlagType implements FlagType.TaggedFlagType<DoorInteractionFlag> {
+
+    public static final String NAME = "Door Interaction";
+    public static final String KEY = "interact_door";
+
     @Override
     public @NotNull String getName() {
-        return null;
+        return NAME;
     }
 
     @Override
     public @NotNull PluginContainer getPlugin() {
-        return null;
+        return ZonePlugin.getZonesPlugin().getPluginContainer();
     }
 
     @Override
     public @NotNull String getKey() {
-        return null;
-    }
-
-    @Override
-    public @NotNull GreetingsFlag load(@NotNull ConfigurationNode node) throws IOException {
-        return null;
-    }
-
-    @Override
-    public void save(@NotNull ConfigurationNode node, @Nullable GreetingsFlag save) throws IOException {
-
-    }
-
-    @Override
-    public Optional<GreetingsFlag> createCopyOfDefaultFlag() {
-        return Optional.empty();
+        return KEY;
     }
 }
 ```
 
-Lets break this down. 
+First of all we have the ID details such as that of your plugin and the key (id name) of the flag type. The name of the flag is the one used to display to the user if needed. 
+
+After that a Tagged flagtype needs a way of creating a flag object from it, so lets implement that. 
 
 ```java
+    @Override
+    public DoorInteractionFlag createCopyOfDefault() {
+        return new DoorInteractionFlag();
+    }
+```
+
+Then we store this flag type somewhere in memory - A FlagTypes class of your own - which then ensures that only one flagtype of this class is active. 
+
+Then back in the Flag class, we implement the methods
+
+```java
+import org.jetbrains.annotations.NotNull;
+import org.zone.region.flag.Flag;
+import org.zone.region.flag.FlagTypes;
+import org.zone.region.group.key.GroupKey;
+import org.zone.region.group.key.GroupKeys;
+
+public class DoorInteractionFlag implements Flag.TaggedFlag, Flag.AffectsPlayer {
+
+    @Override
+    public @NotNull DoorInteractionFlagType getType() {
+        return FlagTypes.DOOR_INTERACTION;
+    }
+
+    @Override
+    public @NotNull GroupKey getRequiredKey() {
+        return GroupKeys.INTERACT_DOOR;
+    }
+}
+```
+
+The ``Groupkeys`` implementation is much like the FlagType implementation only easier as you don't have a regular class attached too. 
+
+The next stage would be registring the FlagType
+
+```java
+    @Listener
+    public void onServerStarting(final StartingEngineEvent<Server> event) {
+        ZonePlugin.getPlugin().getFlagManager().register(FlagTypes.DOOR_INTERACTION);
+    }
+```
+
+Note how the event used is ``StartingEngineEvent``, it doesn't need to be this event, however it does need to occur before the zones are loaded (which is ``StartedEngineEvent`` however after ``Zones-Protect`` has been constructed. 
+
+If you have a `Dev-Mode` enabled version of ``Zones-Protect`` you may wish to check that the flag is being registered by compiling your plugin, launching the server with both ``Zones-Project`` and your plugin then once the server has booted, run the command ``zones dev flags`` and check if your flag type is showing 
+
+
+## Standard flag
+
+When it comes to more advanced flags, you typically need more data to be held in the zone. This is where standard flags come in as your able to hold all the data you like, however they are more difficult to implement (not by a lot though). 
+
+Much like Tagged flag, there are only two required classes, the flagtype and flag, however this time they come with more methods to implement. 
+
+Lets once again have a example, in this case a greeting message. First of all we shall start of with the regular flag class. 
+
+```java
+import net.kyori.adventure.text.Component;
+import org.jetbrains.annotations.NotNull;
+import org.zone.region.flag.Flag;
+
+public class GreetingsFlag implements Flag.Serializable {
+
+    private @NotNull Component text;
+
+    public GreetingsFlag(@NotNull Component greetingsMessage) {
+        this.text = greetingsMessage;
+    }
+
+}
+
+```
+
+Note how I implemented ``Flag.Serializable`` which may hint at why this type of flag can hold all the data you wish. 
+
+After that im going to create the flag type. 
+
+```java
+package org.zone.region.flag.entity.player.move.greetings;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.configurate.ConfigurationNode;
+import org.spongepowered.plugin.PluginContainer;
+import org.zone.Serializable;
+import org.zone.ZonePlugin;
+import org.zone.region.flag.FlagType;
+import org.zone.region.flag.entity.player.display.MessageDisplay;
+import org.zone.region.flag.entity.player.display.MessageDisplayType;
+import org.zone.region.flag.entity.player.display.MessageDisplayTypes;
+
+import java.io.IOException;
+import java.util.Optional;
+
+public class GreetingsFlagType implements FlagType.SerializableType<GreetingsFlag> {
+
     @Override
     public @NotNull String getName() {
         return "Greetings";
     }
-```
 
-The name is the display name of the flag, this is shown in text about the flag, typically found in command info. 
-
-
-```java
     @Override
     public @NotNull PluginContainer getPlugin() {
-        return YourPlugin.getPlugin().getContainer();
+        return ZonePlugin.getZonesPlugin().getPluginContainer();
     }
-```
 
-This is the PluginContainer relating to your plugin, its required to determine the ID of the flag as well as the loading of the flag. This should return YOUR PLUGIN. 
-
-```java
     @Override
     public @NotNull String getKey() {
         return "greetings";
     }
 
+    @Override
+    public @NotNull Optional<GreetingsFlag> createCopyOfDefaultFlag() {
+        return Optional.empty();
+    }
+
+}
 ```
 
-This is the key name of the flag, its the name given for when being used in a command argument and therefore should follow some rules. The first one is that it shouldn't have any spaces and the other one is no caps. use ``_`` instead of spaces and all lowercase letters. 
+Once again note the implementation. To save myself repeating, I have already implemented the methods for the flag id. 
+
+We then have the method of ``createCopyOfDefaultFlag`` which returns a ``Optional.empty()``. If it were to return a flag, then the admin of the server would have access to it on the defaults allowing them to change the properties of the flag on a newly created zone. It can however return empty for flags that do not make sense to be on by default such as a greetings message. 
+
+After that we then get into the two other methods 
 
 ```java
     @Override
-    public void save(@NotNull ConfigurationNode node, @Nullable GreetingsFlag save) throws IOException {
-        Optional<Component> opMessage = save.getMessage();
-        if(opMessage.isEmpty()){
-            throw new IOException("Couldn't get message");
+    public void save(@NotNull ConfigurationNode node, @Nullable GreetingsFlag save) throws
+            IOException {
+    }
+```
+
+Note how save can accept ``null`` as a flag, this acts as a way to clear all the properties of the flag from the file for a quick delete. 
+
+The save is for saving the properties that is required to load. The node given to you is a unquie place in the file specificly for your flag, so don't worry about stepping on another flags nodes  
+
+```java
+    @Override
+    public void save(@NotNull ConfigurationNode node, @Nullable GreetingsFlag save) throws
+            IOException {
+        if (save == null) {
+            node.node("Message").set(null);
+            return;
         }
-        String componentAsString = GsonComponentSerializer.gson().serialize(opMessage.get());
+        Component message = save.getGreetingsMessage();
+        String componentAsString = GsonComponentSerializer.gson().serialize(message);
         node.node("Message").set(componentAsString);
     }
 ```
 
-This method saves the flag into the zone.
+After that we do the whole thing in reverse to then load the flag up 
 
 ```java
     @Override
     public @NotNull GreetingsFlag load(@NotNull ConfigurationNode node) throws IOException {
         String message = node.node("Message").getString();
-        if(message == null){
-            throw new IOException("Couldn't get message");
+        if (message == null) {
+            throw new IOException("Could not get message");
         }
         Component component = GsonComponentSerializer.gson().deserialize(message);
         return new GreetingsFlag(component);
     }
 ```
 
-This method loads the flag into the zone. 
+The load expects to fully load a flag, however if there is a issue, then simply throw a IOException 
+
+And thats it, register the flag the same way as you would with a Taggable, add a listener and your all good to go
+
+## Flags listener
+
+
+
+Once all that is over and done with, its time to implement your flag's listener, as this is different based upon what your flag, we won't be giving the full example, however if you wish to see the door interaction flag listener you can find it [Here](https://github.com/Zone-Protect/Zone-protect/blob/master/src/main/java/org/zone/region/flag/entity/player/interact/door/DoorInteractListener.java).
+
+Instead, here is some useful tips on implementing your listener:
+
+### Get flag from zone
 
 ```java
-    @Override
-    public Optional<GreetingsFlag> createCopyOfDefaultFlag() {
-        return Optional.empty();
-    }
+Zone zone;
+Optional<DoorInteractionFlag> opFlag = zone.getFlag(FlagTypes.DOOR_INTERACTION);
 ```
 
-This is to create the default flag, if the default flag is to not have the flag on a zone, then leave it as ``Optional.empty()``
+Note it returns a optional of your flag, if your flag is not part of the zone, it will return ``Optional.empty()``. By default all flags are not included with any zone, however a admin can include some flags to be on a zone by default. If you wish to add a flag by default, it is recommended to listen to the zone created post event and adding your flag there, but keep in mind that this will not include any zones that have been created before your plugin and/or any zones that have had your flag removed. 
 
-### FlagListener
-
-The flag listener is a simple Sponge event listener design to give your flag functionaility. 
-
-So here is a example of how the greetings flag would work, this example shows the way flags are designed to be interacted with. 
-
-```java
-
-public class GreetingsListener {
-    @Listener
-    public void onPlayerMove(MoveEntityEvent event, @Getter("entity") Player player){
-        if (event.originalPosition().toInt().equals(event.destinationPosition().toInt())) {
-            //ignores this event if the player didn't move, but instead rotated
-            return;
-        }
-
-        Optional<Zone> opPreviousZone = ZonePlugin
-                .getZonesPlugin()
-                .getZoneManager()
-                .getPriorityZone(event.entity().world(), event.originalPosition());
-
-        if(opPreviousZone.isPresent()){
-            //player is already in a zone. No need to greet them unless they are coming from one zone to another, that is out of scope of this tutorial
-            return;
-        }
-
-        Optional<Zone> opNextZone = ZonePlugin
-                .getZonesPlugin()
-                .getZoneManager()
-                .getPriorityZone(event.entity().world(), event.destinationPosition());
-
-        if(opNextZone.isEmpty()){
-            //player is not moving into a zone, ignore this flag
-            return;
-        }
-
-        Zone zone = opNextZone.get();
-        Optional<YourFlag> opFlag = zone.getFlag(PluginFlagTypes.GREETINGS);
-        if(opFlag.isEmpty()){
-            //not got the greetings flag, no message required
-            return;
-        }
-
-        // gets the flag -> then gets the message -> then if the message is present -> send that message to the player
-        opFlag.get().getMessage().ifPresent(message -> player.sendMessage(message));
-    }
-}
-```
-
+### 
 
 
 
